@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} ?: 'Razor FinTech - Smart Financial Service'">Razor FinTech</title>
+
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          margin: 0;
+          padding: 0;
+          background-color: #f4f4f4;
+        }
+
+        header {
+          background-color: #ffffff;
+          padding: 5px 20px;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* NAVBAR */
+        .navbar {
+          height: 55px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        /* Left menu */
+        .nav-left ul {
+          list-style: none;
+          display: flex;
+          gap: 20px;
+        }
+
+        .nav-left ul li {
+          display: inline;
+        }
+
+        .nav-left ul li a {
+          text-decoration: none;
+          color: #333;
+          font-weight: bold;
+        }
+
+        /* Right menu (buttons) */
+        .nav-right {
+          display: flex;
+          gap: 10px;
+        }
+
+        .btn-nav {
+          padding: 8px 14px;
+          border-radius: 20px;
+          border: 2px solid #ff7a00; /* NARANJA */
+          background-color: white;
+          color: #ff7a00; /* NARANJA */
+          font-weight: bold;
+          text-decoration: none;
+          transition: .3s;
+        }
+
+        .btn-nav:hover {
+          background-color: #ff7a00; /* NARANJA */
+          color: white;
+        }
+
+        /* Hero section */
+        .hero {
+          background-color: #ff7a00; /* NARANJA */
+          color: #ffffff;
+          padding: 50px 20px;
+          text-align: center;
+        }
+
+        .hero img {
+          margin-top: 20px;
+          width: 200px;
+        }
+
+        /* Features */
+        .features {
+          display: flex;
+          justify-content: space-around;
+          padding: 20px;
+          background-color: #ffffff;
+          flex-wrap: wrap;
+        }
+
+        .feature-item {
+          text-align: center;
+          width: 200px;
+          background-color: #f0f0f0;
+          padding: 20px;
+          border-radius: 10px;
+          margin: 10px;
+        }
+
+        .feature-item h3 {
+          margin-top: 0;
+          color: #ff7a00; /* NARANJA */
+        }
+
+        .nav-btn {
+          background: none;
+          border: none;
+          cursor: pointer;
+          font-size: 14px;
+          font-weight: 500;
+          color: #333;
+        }
+
+        .nav-btn:hover {
+          color: #ff7a00; /* NARANJA */
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <!-- MENU -->
+        <div class="nav-left">
+            <ul>
+                <li><button class="nav-btn" type="button">Home</button></li>
+                <li><button class="nav-btn" type="button">Services</button></li>
+                <li><button class="nav-btn" type="button">About</button></li>
+                <li><button class="nav-btn" type="button">Contact</button></li>
+            </ul>
+        </div>
+
+        <!-- RIGHT SIDE (BUTTONS) -->
+        <div class="nav-right">
+            <li><a th:href="@{/do-logout}" class="btn-nav">Cerrar Sesión</a></li>
+        </div>
+
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>Has iniciado sesión correctamente!</h2>
+    <p>Take total control. Razor FinTech app lets you manage your money faster and easier.</p>
+
+    <!-- IMAGE FROM STATIC FOLDER -->
+    <img th:src="@{/images/Logo.png}" alt="Logo Razor">
+</div>
+
+<section class="features">
+    <div class="feature-item">
+        <h3>Secure</h3>
+        <p>We use industry-leading level of data encryption and secure measures.</p>
+    </div>
+    <div class="feature-item">
+        <h3>Easy</h3>
+        <p>A mobile number and smartphone are all you need to start.</p>
+    </div>
+    <div class="feature-item">
+        <h3>Transparent</h3>
+        <p>Enjoy no hidden fees, and no unfair markups.</p>
+    </div>
+    <div class="feature-item">
+        <h3>Empowering</h3>
+        <p>Personalize your experience and take control.</p>
+    </div>
+</section>
+
+</body>
+</html>
